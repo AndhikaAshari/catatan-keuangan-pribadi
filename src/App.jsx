@@ -1,7 +1,8 @@
-// src/App.jsx (Iterasi 1: TransactionForm)
+// src/App.jsx (Iterasi 2: TransactionForm + TransactionList)
 import { useState, useEffect } from "react";
 import "./App.css";
 import TransactionForm from "./components/TransactionForm";
+import TransactionList from "./components/TransactionList";
 
 function App() {
   const [transactions, setTransactions] = useState(() => {
@@ -17,6 +18,10 @@ function App() {
     setTransactions([...transactions, newTransaction]);
   };
 
+  const handleDeleteTransaction = (id) => {
+    setTransactions(transactions.filter((t) => t.id !== id));
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -27,7 +32,10 @@ function App() {
         <h2>Tambah Transaksi</h2>
         <TransactionForm onAddTransaction={handleAddTransaction} />
       </section>
-      <p>Total transaksi tersimpan: {transactions.length}</p>
+      <section className="kartu">
+        <h2>Daftar Transaksi</h2>
+        <TransactionList transactions={transactions} onDeleteTransaction={handleDeleteTransaction} />
+      </section>
     </div>
   );
 }
