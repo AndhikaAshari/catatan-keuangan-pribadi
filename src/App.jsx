@@ -1,8 +1,9 @@
-// src/App.jsx (Iterasi 2: TransactionForm + TransactionList)
+// src/App.jsx (Iterasi 3: SummaryCard + TransactionForm + TransactionList)
 import { useState, useEffect } from "react";
 import "./App.css";
 import TransactionForm from "./components/TransactionForm";
 import TransactionList from "./components/TransactionList";
+import SummaryCard from "./components/SummaryCard";
 
 function App() {
   const [transactions, setTransactions] = useState(() => {
@@ -28,6 +29,10 @@ function App() {
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
+      <section className="kartu">
+        <h2>Ringkasan Saldo</h2>
+        <SummaryCard transactions={transactions} />
+      </section>
       <section className="kartu">
         <h2>Tambah Transaksi</h2>
         <TransactionForm onAddTransaction={handleAddTransaction} />
