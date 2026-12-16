@@ -26,7 +26,9 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Catatan Keuangan Pribadi</h1>
+        <h1>
+          <h1>Pencatat Keuangan Harian</h1>
+        </h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
       <section className="kartu">
